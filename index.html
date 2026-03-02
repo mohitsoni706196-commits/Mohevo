@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohevo | Luxury Redefined</title>
+
+<style>
+:root{
+  --charcoal:#121212;
+  --gold:#C6A75E;
+  --offwhite:#F5F5F5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:var(--charcoal);
+  color:var(--offwhite);
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(12px);
+  background: rgba(18,18,18,0.6);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.logo{
+  font-size:1.4rem;
+  font-weight:600;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+nav{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:70%;
+  height:100%;
+  background:var(--charcoal);
+  display:flex;
+  flex-direction:column;
+  padding-top:80px;
+  transition:0.4s ease;
+}
+
+nav a{
+  padding:15px 30px;
+  text-decoration:none;
+  color:var(--offwhite);
+  font-size:1rem;
+}
+
+nav a:hover{
+  color:var(--gold);
+}
+
+nav.active{
+  right:0;
+}
+
+.hamburger{
+  cursor:pointer;
+  font-size:1.5rem;
+}
+
+/* HERO */
+.hero{
+  height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+.hero h1{
+  font-size:2.2rem;
+  margin-bottom:20px;
+}
+
+.hero button{
+  padding:12px 28px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  background:var(--gold);
+  color:var(--charcoal);
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* PRODUCTS */
+.products{
+  padding:60px 20px;
+}
+
+.products h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.grid{
+  display:grid;
+  gap:30px;
+}
+
+.product{
+  background:#1b1b1b;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.product img{
+  width:100%;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.product:hover img{
+  transform:scale(1.05);
+}
+
+.product h3{
+  margin:15px 0;
+}
+
+.product button{
+  padding:8px 18px;
+  background:var(--gold);
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  color:var(--charcoal);
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  padding:40px 20px;
+  background:#0f0f0f;
+}
+
+footer h3{
+  margin-bottom:15px;
+  color:var(--gold);
+}
+
+footer p{
+  margin-bottom:8px;
+  font-size:0.9rem;
+}
+
+/* DESKTOP */
+@media(min-width:768px){
+
+  nav{
+    position:static;
+    flex-direction:row;
+    height:auto;
+    width:auto;
+    padding:0;
+  }
+
+  nav a{
+    padding:0 15px;
+  }
+
+  .hamburger{
+    display:none;
+  }
+
+  .grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MOHEVO</div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <nav id="nav">
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Elegance in Every Detail</h1>
+  <button onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+</section>
+
+<section class="products" id="shop">
+  <h2>Featured Collection</h2>
+  <div class="grid">
+
+    <div class="product">
+      <img src="https://picsum.photos/400/500?1">
+      <h3>Premium Jacket</h3>
+      <p>₹4,999</p>
+      <button onclick="addToCart('Premium Jacket',4999)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://picsum.photos/400/500?2">
+      <h3>Luxury Watch</h3>
+      <p>₹8,499</p>
+      <button onclick="addToCart('Luxury Watch',8499)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://picsum.photos/400/500?3">
+      <h3>Designer Shoes</h3>
+      <p>₹6,299</p>
+      <button onclick="addToCart('Designer Shoes',6299)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h3>Contact</h3>
+  <p>Name: Mohevo Luxury Pvt Ltd</p>
+  <p>Phone: +91 98765 43210</p>
+  <p>Address: 21 Elite Avenue, New Delhi, India</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+function addToCart(name,price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name,price,qty:1});
+  localStorage.setItem("cart",JSON.stringify(cart));
+  alert("Added to Cart");
+}
+</script>
+
+</body>
+  </html>
